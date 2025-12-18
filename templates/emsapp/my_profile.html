@@ -1,0 +1,18 @@
+<h2>My Profile</h2>
+
+{% if emp %}
+    <h2>{{ emp.ename }}</h2>
+    <p>ID: {{ emp.eno }}</p>
+    <p>Salary: {{ emp.esalary }}</p>
+    <p>Address: {{ emp.eaddress }}</p>
+
+    {% if emp.ephoto %}
+        <img src="{{ emp.ephoto.url }}" width="120">
+    {% endif %}
+
+    <br><br>
+    <a href="{% url 'employee_pdf' %}"><button class="btn:hover">Download pdf</button></a>
+{% else %}
+    <p>No employee details found</p>
+{% endif %}
+

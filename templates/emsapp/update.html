@@ -1,0 +1,78 @@
+{% extends 'emsapp/base.html' %}
+{% block content %}
+
+<style>
+    .form-container {
+        width: 400px;
+        margin: 40px auto;
+        padding: 20px;
+        border: 2px solid #ccc;
+        border-radius: 10px;
+        background: #f9f9f9;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 8px;
+    }
+
+    label {
+        font-weight: bold;
+        width: 150px;
+    }
+
+    input[type="text"] {
+        width: 180px;
+        padding: 6px;
+        border: 1px solid #888;
+        border-radius: 5px;
+    }
+
+    .btn {
+        width: 100%;
+        background-color: #007bff;
+        padding: 10px;
+        margin-top: 20px;
+        border: none;
+        font-size: 18px;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+
+<h1>Update Employee Details</h1>
+
+<div class="form-container">
+    <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <p>Current Photo:</p>
+
+    {% if employee.ephoto %}
+        <img src="{{ employee.ephoto.url }}" width="120"  height="150">
+    {% else %}
+        No photo available
+    {% endif %}
+
+    <button class="btn btn:hover">Update</button>
+</form>
+
+</div>
+
+{% endblock %}

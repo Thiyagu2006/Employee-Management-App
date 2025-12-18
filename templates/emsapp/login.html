@@ -1,0 +1,50 @@
+{% extends 'emsapp/base.html' %}
+{% load static %}
+
+{% block content %}
+<div style="
+    max-width: 350px;
+    margin: 50px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.15);
+    font-family: Arial, sans-serif;
+">
+
+    <h2 style="text-align:center; margin-bottom: 20px;">Login</h2>
+
+    {% if error %}
+    <p style="color:red; text-align:center;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label style="font-weight:bold;">Username</label>
+        <input type="text" name="username" required
+        style="width:100%; padding:10px; margin:8px 0 15px 0; border-radius:8px; border:1px solid #ccc;">
+
+        <label style="font-weight:bold;">Password</label>
+        <input type="password" name="password" required
+        style="width:100%; padding:10px; margin:8px 0 20px 0; border-radius:8px; border:1px solid #ccc;">
+
+        <button type="submit"
+        style="
+            width:100%;
+            padding:12px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+        ">
+            Login
+        </button>
+    </form>
+
+    <p style="text-align:center; margin-top:10px;">
+    </p>
+
+</div>
+{% endblock %}

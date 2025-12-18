@@ -1,0 +1,67 @@
+{% extends 'emsapp/base.html' %}
+{% block content %}
+
+<style>
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 18px; }
+    th, td { border: 1px solid #ccc; padding: 12px; text-align: center; }
+    th { background-color: #333; color: white; }
+    tr:nth-child(even) { background-color: #f2f2f2; }
+    tr:hover { background-color: #ffe6cc; transition: 0.3s; }
+    .btn { padding: 6px 12px; border: none; cursor: pointer; border-radius: 4px; margin: 2px; font-size: 14px; }
+    .btn-update { background-color: #007bff; color: white; }
+    .btn-delete { background-color: #dc3545; color: white; }
+    .btn-add { background-color: green; color: white; padding: 10px 20px; margin-top: 20px; display: inline-block; }
+    .btn-logout { background-color: #dc3545; color: white; padding: 10px 20px; margin-top: 20px; display: inline-block; }
+</style>
+
+<h1 style="text-align:center;">Employee Data</h1> 
+
+<form method="GET" action="{% url 'search' %}">
+    <input type="text" name="search" placeholder="Search employee...">
+    <button type="submit">🔍 Search</button>
+</form>
+
+<br>
+
+<table>
+    <tr>
+        <th>Employee No</th>
+        <th>Employee Name</th>
+        <th>Employee Salary</th>
+        <th>Employee Address</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for emp in empdata %}
+    <tr>
+        <td>{{ emp.eno }}</td>
+        <td>{{ emp.ename }}</td>
+        <td>{{ emp.esalary }}</td>
+        <td>{{ emp.eaddress }}</td>
+        <td>
+            <!-- Update button POST form with CSRF -->
+            <form method="POST" action="/update/{{ emp.id }}/" style="display:inline;">
+                {% csrf_token %}
+                <button class="btn btn-update">Update</button>
+            </form>
+
+            <!-- Delete button POST form with CSRF -->
+            <form method="POST" action="/delete/{{ emp.id }}/" style="display:inline;">
+                {% csrf_token %}
+                <button class="btn btn-delete">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No Records Found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<div style="text-align:center;">
+    <a href="/create"><button class="btn-add">Add New Employee</button></a>
+</div>
+<a href="/logout"><button class="btn-logout">Logout</button></a>
+
+{% endblock %}
